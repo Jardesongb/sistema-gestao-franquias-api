@@ -3,24 +3,24 @@ using AulaBackend.Api.Models;
 
 namespace AulaBackend.Api.DTOs;
 
-public record LoginRequestDTO(
+public record LoginRequisicaoDto(
     [Required, EmailAddress] string Email,
     [Required] string Senha
 );
 
-public record LoginResponseDTO(
+public record RegistroUsuarioDto(
+    [Required] string Nome,
+    [Required, EmailAddress] string Email,
+    [Required] string Senha,
+    PerfilUsuario Perfil,
+    int? UnidadeFranqueadaId
+);
+
+public record UsuarioRespostaDto(
     int Id,
     string Nome,
     string Email,
-    PerfilUsuario Perfil,
+    string Perfil,
     int? UnidadeFranqueadaId,
-    string TokenSimulado
-);
-
-public record CriarUsuarioDTO(
-    [Required, MaxLength(100)] string Nome,
-    [Required, EmailAddress, MaxLength(150)] string Email,
-    [Required, MinLength(6)] string Senha,
-    PerfilUsuario Perfil,
-    int? UnidadeFranqueadaId
+    string? NomeUnidade
 );
